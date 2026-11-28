@@ -13,6 +13,7 @@ source .venv/bin/activate
 CUDA_VISIBLE_DEVICES=1 bash -c 'for BL in black white mean blur gaussian uniform eg imagenet_mean; do
   uv run python ExplanationBaselineRobustnessBenchmarkIG.py --model resnet50 --baseline $BL --max_images 100 --eps 0.5 1 2 0.25; done'
 
+  
 # GPU 1 — ViT-B/16   (if eg OOMs: add --eg_k 4 --eg_summands 6)
 cd /data1/chethan/robustExAI
 conda deactivate              # if (base) is showing
@@ -29,6 +30,31 @@ CUDA_VISIBLE_DEVICES=3 bash -c 'for BL in black white mean blur gaussian uniform
 
   
 uv run python ExplanationBaselineRobustnessBenchmarkIG.py --collate  
+
+
+--------------- remaining ----------------
+______Resnet 50_______________ starting from blur eps 0.25
+
+cd /data1/chethan/robustExAI
+conda deactivate
+source .venv/bin/activate    
+CUDA_VISIBLE_DEVICES=6 bash -c 'for BL in blur; do
+  uv run python ExplanationBaselineRobustnessBenchmarkIG.py --model resnet50 --baseline $BL --max_images 100 --eps 0.25; done'
+CUDA_VISIBLE_DEVICES=6 bash -c 'for BL in gaussian uniform eg imagenet_mean; do
+  uv run python ExplanationBaselineRobustnessBenchmarkIG.py --model resnet50 --baseline $BL --max_images 100 --eps 0.5 1 2 0.25; done'
+
+  
+ViT 50_______________ starting from blur eps 0.25
+
+cd /data1/chethan/robustExAI
+conda deactivate              # if (base) is showing
+source .venv/bin/activate    
+CUDA_VISIBLE_DEVICES=5 bash -c 'for BL in white; do
+  uv run python ExplanationBaselineRobustnessBenchmarkIG.py --model vit_b_16 --baseline $BL --max_images 100 --eps 0.25; done'
+
+CUDA_VISIBLE_DEVICES=5 bash -c 'for BL in mean blur gaussian uniform eg imagenet_mean; do
+  uv run python ExplanationBaselineRobustnessBenchmarkIG.py --model vit_b_16 --baseline $BL --max_images 100 --eps 0.5 1 2 0.25; done'
+
 
 """
 
@@ -156,7 +182,7 @@ def ig_core(model, x, method, cache, class_idx, args, create_graph=False):
 def topk_attack(model, x, method, cache, args, beta_modules, eps, lr):
     beta_growth = (not args.no_beta_growth) and len(beta_modules) > 0
     G.change_beta(beta_modules, 1000.0 if beta_growth else None)
-
+    print("x.shape", x.shape)
     z0 = model.normalize(x)
     with torch.no_grad():
         logits0 = model.model(z0)

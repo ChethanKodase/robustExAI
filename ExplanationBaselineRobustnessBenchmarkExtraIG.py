@@ -17,7 +17,21 @@ uv run python ExplanationBaselineRobustnessBenchmarkExtraIG.py --model vit_b_16 
 uv run python ExplanationBaselineRobustnessBenchmarkExtraIG.py --model vit_b_16 --baseline max_entropy  --max_images 100 --eps 0.5 1 2 0.25
 uv run python ExplanationBaselineRobustnessBenchmarkExtraIG.py --model vit_b_16 --baseline big          --max_images 100 --eps 0.5 1 2 0.25
 
+------ remaining----------
 
+export CUDA_VISIBLE_DEVICES=3
+cd /data1/chethan/robustExAI
+conda deactivate              # if (base) is showing
+source .venv/bin/activate    
+uv run python ExplanationBaselineRobustnessBenchmarkExtraIG.py --model vit_b_16 --baseline max_entropy  --max_images 100 --eps 0.5 1 2 0.25
+uv run python ExplanationBaselineRobustnessBenchmarkExtraIG.py --model vit_b_16 --baseline big          --max_images 100 --eps 0.5 1 2 0.25
+
+
+export CUDA_VISIBLE_DEVICES=4
+cd /data1/chethan/robustExAI
+conda deactivate              # if (base) is showing
+source .venv/bin/activate    
+uv run python ExplanationBaselineRobustnessBenchmarkExtraIG.py --model resnet50 --baseline big          --max_images 100 --eps 1 2 0.25
 
 
 """
