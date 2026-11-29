@@ -67,6 +67,18 @@ cd /data1/chethan/robustExAI
 source .venv/bin/activate
 uv run python ExplanationPathMethodsRobustnessBenchmarkIG.py --model resnet50 --method agi       --max_images 100 --eps 0.5 1 2 0.25
 
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+export CUDA_VISIBLE_DEVICES=4
+cd /data1/chethan/robustExAI
+source .venv/bin/activate
+uv run python ExplanationPathMethodsRobustnessBenchmarkIG.py --model vit_b_16 --method blur_ig   --max_images 100 --eps 0.5 1 2 0.25
+uv run python ExplanationPathMethodsRobustnessBenchmarkIG.py --model vit_b_16 --method guided_ig --max_images 100 --eps 0.5 1 2 0.25
+uv run python ExplanationPathMethodsRobustnessBenchmarkIG.py --model vit_b_16 --method agi       --max_images 100 --eps 0.5 1 2 0.25
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 
 Then rank all fourteen methods (straight-line + path) together:
 
