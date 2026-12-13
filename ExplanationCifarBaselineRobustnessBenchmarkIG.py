@@ -35,24 +35,24 @@ Results -> results/igcifar_<dataset>_<model_name>_<baseline>_img<N>/  (never ove
 cd /data1/chethan/robustExAI && source .venv/bin/activate
 
 # standard classifier, all 11 baselines
-export CUDA_VISIBLE_DEVICES=7
+export CUDA_VISIBLE_DEVICES=4
 cd /data1/chethan/robustExAI
 conda deactivate              # if (base) is showing
 source .venv/bin/activate   
 for BL in black white mean blur gaussian uniform eg imagenet_mean max_distance max_entropy big; do
   uv run python ExplanationCifarBaselineRobustnessBenchmarkIG.py \
-    --model_name Standard --dataset cifar10 --baseline $BL --max_images 200 --eps 0.5 1
+    --model_name Standard --dataset cifar10 --baseline $BL --max_images 200 --eps 2 4
 done
 
 # a robust classifier, same 11 (needs its weights staged, same Drive dance as Standard)
 
-export CUDA_VISIBLE_DEVICES=7
+export CUDA_VISIBLE_DEVICES=5
 cd /data1/chethan/robustExAI
 conda deactivate              # if (base) is showing
 source .venv/bin/activate  
 for BL in black white mean blur gaussian uniform eg imagenet_mean max_distance max_entropy big; do
   uv run python ExplanationCifarBaselineRobustnessBenchmarkIG.py \
-    --model_name Carmon2019Unlabeled --dataset cifar10 --baseline $BL --max_images 200 --eps 0.5 1
+    --model_name Carmon2019Unlabeled --dataset cifar10 --baseline $BL --max_images 200 --eps 2 4
 done
 
 uv run python ExplanationCifarBaselineRobustnessBenchmarkIG.py --collate
